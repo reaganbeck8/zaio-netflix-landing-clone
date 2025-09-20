@@ -1,0 +1,13 @@
+{
+  "name": "zaio-netflix-landing-clone",
+  "version": "1.0.0",
+  "description": "Static HTML/CSS clone of the Netflix ZA landing page for learning and prototyping.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -c-1 . -p 8000",
+    "dev": "npx http-server -c-1 . -p 8000"
+  },
+  "author": "Reagan Beck",
+  "license": "UNLICENSED",
+  "devDependencies": {}
+}

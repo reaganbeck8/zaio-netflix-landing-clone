@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="icon" href="https://assets.nflxext.com/us/ffe/siteui/common/icons/nficon2016.ico">
+    <link rel="stylesheet" href="./style.css">
+    <title>Netflix</title>
+</head>
+
+<body>
+    <!--
+        index.html - Netflix-style landing clone
+        Senior dev notes:
+        - High-level structure: header (navigation), hero (marketing + CTA), features (visual demo), FAQ (semantic details), footer.
+        - Keep markup semantic for accessibility and SEO. Use landmarks (<header>, <main>, <section>, <footer>) where appropriate.
+        - Avoid embedding sensitive data. Keep external assets referenced via URL or local assets/ folder.
+        - Future: consider splitting into partial templates if this grows (header/footer templates).
+    -->
+    <header class="site-header">
+        <!-- Primary navigation: brand and sign-in action. Keep this minimal to mimic the original Netflix header. -->
+        <nav class="navbar">
+            <div class="brand">
+                <!-- Brand: prefer an <img> with a proper alt attribute. We include a text fallback to ensure accessibility and to avoid breaking the layout if the image is missing.
+                     Note: the onerror fallback hides the image and reveals the text. Keep the file path relative to this repository's assets/ directory.
+                     If you supply an SVG wordmark, that is preferred (scales crisply and avoids raster transparency issues). -->
+                <img src="./assets/favpng_29e495f216140660cde296ef44d4ec67.png" alt="Netflix" class="netflix-logo-img" onerror="this.style.display='none'">
+                <!-- Text fallback for screen readers and when the image is unavailable. Styled in CSS to match dimensions. -->
+                <a class="netflix-logo" href="#" aria-label="Netflix Home">NETFLIX</a>
+            </div>
+            <a class="sign-in" href="#">Sign In</a>
+        </nav>
+    </header>
+
+    <section class="hero banner-wrap">
+        <!-- Hero: large marketing banner with dark overlay to keep hero text legible on images. Overlay uses CSS for performance. -->
+        <div class="overlay"></div>
+        <div class="banner-container">
+            <!-- Headline + subhead: keep succinct and readable. Use a single H1 on the page for SEO. -->
+            <h1 class="card-title">Unlimited movies, TV shows, and more.</h1>
+            <p class="card-subtitle">Watch anywhere. Cancel anytime.</p>
+            <form class="email-form" aria-label="signup">
+                <!-- Email capture (UI-only for this clone). In production, this should POST to a backend with proper validation and privacy handling. -->
+                <h3 class="email-form-title">Ready to watch? Enter your email to create or restart your membership.</h3>
+                <div class="get-started-form">
+                    <input type="email" placeholder="Email address" aria-label="Email address">
+                    <button type="submit">Get Started</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="features info-container">
+        <!-- Features/visual demo: two-column layout showing descriptive text next to a TV mockup with an embedded looping video.
+             Notes: The video is set to autoplay/muted/loop to match the feel of the original. Keep `playsinline` to avoid mobile fullscreen behavior.
+             Accessibility: provide a poster image or caption if this demo contains important information for users who cannot see the video. -->
+        <div class="info">
+            <h2 class="feature-title">Enjoy on your TV</h2>
+            <p class="feature-sub">Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players, and more.</p>
+        </div>
+        <div class="tv-container">
+            <!-- TV mockup image is decorative; the video is the demo content. Keep the img first so the visual aligns, then absolutely-position the video into the screen area. -->
+            <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/tv.png" alt="TV mockup">
+            <!-- The source is an external CDN file — if you need offline tests, place the video under assets/ and update the path. -->
+            <video autoplay playsinline muted loop>
+                <source src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/video-tv-in-0819.m4v" type="video/mp4">
+            </video>
+        </div>
+    </section>
+    
+    <!-- FAQ section (collapsible, semantic, CSS-only) -->
+    <section class="faq section-container" aria-label="Frequently Asked Questions">
+        <h2 class="faq-title">Frequently Asked Questions</h2>
+        <div class="faq-grid">
+            <details>
+                <summary>What is Netflix?</summary>
+                <div class="faq-body">Netflix is a streaming service that offers a wide variety of award-winning TV shows, movies, anime, documentaries, and more on thousands of internet-connected devices.</div>
+            </details>
+            <details>
+                <summary>How much does Netflix cost?</summary>
+                <div class="faq-body">Watch Netflix on your smartphone, tablet, Smart TV, laptop, or streaming device, all for one fixed monthly fee. Plans vary by country; visit the pricing page for details.</div>
+            </details>
+            <details>
+                <summary>Where can I watch?</summary>
+                <div class="faq-body">Watch anywhere, anytime. Sign in with your Netflix account to watch instantly on the web at netflix.com from your personal computer or on any internet-connected device that offers the Netflix app.</div>
+            </details>
+            <details>
+                <summary>How do I cancel?</summary>
+                <div class="faq-body">You can cancel your subscription at any time. There are no cancellation fees — start or stop your account anytime online.</div>
+            </details>
+            <details>
+                <summary>What can I watch on Netflix?</summary>
+                <div class="faq-body">Netflix has an extensive library of feature films, documentaries, TV shows, and mobile games across a wide variety of genres and languages.</div>
+            </details>
+            <details>
+                <summary>Is Netflix good for kids?</summary>
+                <div class="faq-body">The Netflix Kids experience is included in your membership to give parents control over what children are able to watch.</div>
+            </details>
+        </div>
+        <div class="faq-cta">Want more? <a href="#" class="faq-cta-link">Learn more about Netflix</a></div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-items">
+            <!-- Footer: multi-column link list and language selector. Keep links as <li> items for easy editing and future templating. -->
+            <div class="footer-top">
+                <a href="#" class="questions-title">Questions? Contact us.</a>
+            </div>
+            <ul class="footer-links">
+                <li>FAQ</li>
+                <li>Help Centre</li>
+                <li>Account</li>
+                <li>Media Centre</li>
+                <li>Investor Relations</li>
+                <li>Jobs</li>
+                <li>Ways to Watch</li>
+                <li>Terms of Use</li>
+                <li>Privacy</li>
+                <li>Cookie Preferences</li>
+                <li>Corporate Information</li>
+                <li>Contact Us</li>
+                <li>Speed Test</li>
+                <li>Legal Notices</li>
+                <li>Only on Netflix</li>
+            </ul>
+
+            <div class="language">
+                <i class="material-icons">language</i>
+                <select name="languages" id="languages">
+                    <option value="en">English</option>
+                    <option value="sw">Swahili</option>
+                </select>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function(){
+        const img = document.querySelector('.netflix-logo-img');
+        const textFallback = document.querySelector('.netflix-logo');
+        if(!img) return;
+
+        function showTextFallback(){
+            try{ img.style.display = 'none'; }catch(e){}
+            if(textFallback) textFallback.style.display = 'inline-block';
+        }
+
+        img.addEventListener('error', function(){ showTextFallback(); });
+
+        img.addEventListener('load', function(){
+            // Try to remove near-white background by editing pixel alpha on a canvas
+            try{
+                const w = img.naturalWidth || img.width;
+                const h = img.naturalHeight || img.height;
+                if(!w || !h) return;
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, w, h);
+                const imgData = ctx.getImageData(0,0,w,h);
+                const data = imgData.data;
+                let changed = false;
+                // threshold: treat very light pixels as background
+                const thresh = 240;
+                for(let i=0;i<data.length;i+=4){
+                    const r = data[i], g = data[i+1], b = data[i+2], a = data[i+3];
+                    if(a > 0 && r >= thresh && g >= thresh && b >= thresh){
+                        data[i+3] = 0; // make pixel transparent
+                        changed = true;
+                    }
+                }
+                if(changed){
+                    ctx.putImageData(imgData, 0, 0);
+                    // replace src with processed data URL
+                    img.src = canvas.toDataURL('image/png');
+                    // ensure text fallback hidden
+                    if(textFallback) textFallback.style.display = 'none';
+                } else {
+                    // no change needed; ensure fallback hidden
+                    if(textFallback) textFallback.style.display = 'none';
+                }
+            }catch(e){
+                // canvas may be tainted (cross-origin) or another error occurred
+                showTextFallback();
+            }
+        }, { once: true });
+    });
+    </script>
+
+</html>

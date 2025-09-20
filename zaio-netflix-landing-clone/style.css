@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,300&display=swap');
+
+/* Cleaned Netflix-style stylesheet */
+/*
+  style.css - Senior developer commentary
+
+  Structure:
+  - Global resets and typography
+  - Header/navbar styles
+  - Hero/banner styles
+  - Feature demo styles (tv/video)
+  - FAQ, Footer
+
+  Notes:
+  - Keep specificity low and prefer utility classes for overrides.
+  - Avoid !important. If you need it, refactor the selector order or extract to a small utility.
+  - Consider moving color tokens and spacing to CSS variables if theming is required later.
+  - Accessibility: ensure sufficient color contrast for all text; use prefers-reduced-motion to disable autoplay/animation for users who opt out.
+*/
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { font-family: 'Open Sans', sans-serif; background: #000; color: #fff; }
+
+/* Header / Navbar */
+.site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0)); }
+.site-header .navbar { display:flex; align-items:center; justify-content:space-between; padding:12px 20px; }
+.site-header .brand svg { height: 28px; width: auto; }
+.site-header .netflix-logo { color:#E50914; font-weight:800; font-size:28px; letter-spacing:4px; text-decoration:none; display:inline-block; }
+.site-header .netflix-logo:hover { opacity:0.9; }
+.site-header .netflix-logo-img { width:148px; height:40px; display:inline-block; vertical-align:middle; object-fit:contain; }
+.site-header .netflix-logo-img[style*="display:none"] + .netflix-logo { display:inline-block; }
+.site-header .netflix-logo-img + .netflix-logo { display:none; }
+.site-header .netflix-logo { font-size:20px; display:inline-flex; align-items:center; justify-content:center; width:148px; height:40px; color:#E50914; font-weight:800; letter-spacing:4px; }
+.site-header .sign-in { color:#fff; background:#e50914; padding:8px 14px; border-radius:4px; text-decoration:none; font-weight:600; }
+
+/* Hero */
+.hero { background-image: url("https://assets.nflxext.com/ffe/siteui/vlv3/73334647-ad51-42a9-b07b-93298cc2a8e1/2b0fca4f-c15c-4622-9efc-572c4a408c30/IN-en-20230605-popsignuptwoweeks-perspective_alpha_website_large.jpg"); background-size:cover; background-position:center; height:100vh; position:relative; display:flex; align-items:center; }
+.hero .overlay { position:absolute; inset:0; background:rgba(0,0,0,0.6); }
+.banner-container { position:relative; z-index:2; width:100%; max-width:980px; margin:0 auto; padding:120px 20px 40px; text-align:center; }
+.card-title { font-size:48px; line-height:1.05; margin-bottom:16px; font-weight:700; color:#fff; }
+.card-subtitle { font-size:20px; color:#e6e6e6; margin-bottom:20px; }
+.email-form-title { font-size:16px; margin-bottom:12px; color:#e6e6e6; }
+.email-form .get-started-form { display:flex; gap:10px; max-width:700px; margin:0 auto; }
+.email-form input[type="email"] { flex:1; padding:14px 12px; border-radius:4px; border:none; font-size:15px; }
+.email-form button { background:#e50914; color:#fff; border:none; padding:12px 18px; border-radius:4px; font-weight:700; cursor:pointer; }
+
+/* Features */
+.info-container { display:flex; gap:40px; align-items:center; padding:70px 40px; background:#000; }
+.info { flex:1; }
+.feature-title { font-size:28px; margin-bottom:8px; }
+.feature-sub { color:#bdbdbd; }
+.tv-container { flex:1; position:relative; display:flex; justify-content:center; align-items:center; }
+.tv-container img { max-width:100%; height:auto; z-index:2; }
+.tv-container video { position:absolute; width:72%; height:auto; left:50%; top:44%; transform:translate(-50%,-60%); border-radius:4px; z-index:1; object-fit:cover; }
+/*
+  Video notes:
+  - object-fit:cover ensures the video fills the intended area but may crop. If preserving full frame is critical, use object-fit:contain and adjust sizing.
+  - Consider adding a `poster` attribute on the <video> for better perceived performance.
+  - To respect users' reduced motion preferences, wrap autoplay logic with media queries or uses the `prefers-reduced-motion` media feature.
+*/
+
+/* Footer */
+.footer { background:#000; color:#9e9e9e; }
+.footer-items { max-width:1100px; margin:0 auto; padding:70px 40px; }
+.footer-top { margin-bottom:20px; }
+.questions-title { color:#9e9e9e; text-decoration:none; }
+.footer-links { list-style:none; columns:4; color:#9e9e9e; padding:0; margin:20px 0; }
+.footer-links li { line-height:2; font-size:13px; }
+.language { margin-top:20px; display:flex; gap:10px; align-items:center; }
+.language select { background:transparent; color:#9e9e9e; border:1px solid #9e9e9e; padding:8px; }
+
+/* FAQ section */
+.section-container { max-width:1100px; margin:0 auto; padding:60px 40px; }
+.faq-title { color:#fff; font-size:28px; text-align:center; margin-bottom:28px; }
+/* FAQ: stacked list (semantic <details>/<summary> elements)
+  - details/summary have built-in keyboard support and are accessible by default.
+  - Avoid complex custom JS for this; prefer CSS for transitional visuals.
+*/
+.faq-grid { display:block; }
+details { display:block; margin-bottom:12px; }
+details { background:#222; border-radius:6px; padding:14px 18px; color:#e6e6e6; }
+details[open] { background:#111; }
+summary { list-style:none; cursor:pointer; font-weight:700; font-size:16px; position:relative; padding-right:28px; }
+summary::marker { content: ''; }
+summary::after { content:'+'; position:absolute; right:6px; top:50%; transform:translateY(-50%); font-weight:700; }
+details[open] summary::after { content:'−'; }
+.faq-body { margin-top:12px; color:#bdbdbd; font-size:15px; line-height:1.45; }
+.faq-cta { text-align:center; margin-top:22px; color:#e6e6e6; }
+.faq-cta .faq-cta-link { color:#fff; text-decoration:underline; }
+
+@media (max-width:900px) {
+  .section-container { padding:40px 20px; }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .card-title { font-size:34px; }
+  .banner-container { padding:95px 20px; }
+  .info-container { flex-direction:column; padding:40px 20px; }
+  .footer-links { columns:2; }
+  .site-header .sign-in { padding:8px 12px; }
+  /* slightly larger video inside TV on tablet */
+  .tv-container video { width:78%; top:52%; }
+  .site-header .netflix-logo-img { width:148px; height:40px; }
+  .site-header .netflix-logo { font-size:18px; width:148px; height:40px; }
+}
+
+@media (max-width:480px) {
+  .site-header .navbar { padding:10px 12px; }
+  .card-title { font-size:22px; }
+  .email-form .get-started-form { flex-direction:column; }
+  .email-form button { width:100%; }
+  .footer-links { columns:1; }
+  .tv-container video { width:86%; top:54%; }
+  .banner-container { padding:80px 14px 30px; }
+  .card-subtitle { font-size:15px; }
+  .site-header .netflix-logo-img { width:148px; height:40px; }
+  .site-header .netflix-logo { font-size:16px; letter-spacing:2px; width:148px; height:40px; }
+}
